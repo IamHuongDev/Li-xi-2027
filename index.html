@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chọn Lì Xì May Mắn</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff7df;background:radial-gradient(circle at top,#b91c1c,#650909 68%,#350404);display:grid;place-items:center;padding:24px;overflow-x:hidden}
+.wrap{width:min(760px,100%);text-align:center}.tag{letter-spacing:3px;font-size:12px;color:#ffd98a;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(34px,8vw,58px);margin:12px 0;color:#ffe6a3;text-shadow:0 4px 18px #310000}
+.sub{color:#ffe2bd;margin:0 auto 34px;max-width:520px;line-height:1.6}
+.envelopes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,3vw,24px);align-items:center}
+.envelope{border:2px solid #f8d77d;background:linear-gradient(145deg,#ef3434,#a90014);border-radius:14px 14px 20px 20px;height:clamp(170px,34vw,240px);position:relative;cursor:pointer;box-shadow:0 14px 28px #26000080,inset 0 0 18px #ff888855;transition:transform .2s,filter .2s;overflow:hidden;color:#ffe8a6}
+.envelope:hover:not(:disabled){transform:translateY(-9px) rotate(-1deg);filter:brightness(1.12)}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#7c0010 50%,transparent 51%),linear-gradient(215deg,transparent 49%,#7c0010 50%,transparent 51%);opacity:.65}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(#ffe9a8,#d99a25);color:#9b1010;display:grid;place-items:center;font-size:28px;font-weight:900;border:3px double #fff0b8;box-shadow:0 4px 12px #51000088}
+.num{position:absolute;top:13px;left:0;right:0;font-weight:800;letter-spacing:2px;color:#ffe6a3}
+.envelope:disabled{cursor:default;opacity:.82}.envelope.opened{background:linear-gradient(145deg,#f5c85c,#bd7917);color:#6d1608}.envelope.opened .seal{display:none}
+.result{display:none;margin:30px auto 0;padding:20px;border:1px solid #f7d77e;border-radius:16px;background:#5b080bd9;max-width:480px;box-shadow:0 12px 30px #25000055}
+.result.show{display:block;animation:pop .35s ease-out}.amount{font-size:clamp(38px,10vw,60px);font-weight:900;color:#ffdc76;margin:6px 0}
+.message{color:#ffe7c2;line-height:1.5}
+.foot{margin-top:30px;color:#f4c7a2;font-size:12px}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:480px){.envelopes{gap:9px}.envelope{height:160px}.seal{width:48px;height:48px;font-size:22px}.num{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="tag">🎊 XUÂN MAY MẮN • LỘC ĐẦU NĂM 🎊</div>
+  <h1>Chọn Một Lì Xì</h1>
+  <p class="sub">Ba phong bao đang chờ chủ nhân. Chọn một bao để nhận lì xì may mắn!</p>
+  <section class="envelopes" aria-label="Ba phong bao lì xì">
+    <button class="envelope" aria-label="Chọn lì xì số 1" onclick="openEnvelope(this,0)"><span class="num">LÌ XÌ 01</span><span class="seal">福</span></button>
+    <button class="envelope" aria-label="Chọn lì xì số 2" onclick="openEnvelope(this,1)"><span class="num">LÌ XÌ 02</span><span class="seal">福</span></button>
+    <button class="envelope" aria-label="Chọn lì xì số 3" onclick="openEnvelope(this,2)"><span class="num">LÌ XÌ 03</span><span class="seal">福</span></button>
+  </section>
+  <section class="result" id="result" aria-live="polite">
+    <div>🧧 LỘC MAY MẮN CỦA BẠN 🧧</div>
+    <div class="amount" id="amount"></div>
+    <div class="message" id="message"></div>
+  </section>
+  <div class="foot">Chúc bạn năm mới bình an – vạn sự như ý – tài lộc đủ đầy ✨</div>
+</main>
+<script>
+const OTHER_PRIZES = [600000, 700000, 800000, 900000, 1000000];
+let played = localStorage.getItem("lixi-played") === "1";
+if (played) {
+  document.querySelectorAll(".envelope").forEach(b => b.disabled = true);
+  document.getElementById("result").classList.add("show");
+  document.getElementById("amount").textContent = "120.000đ";
+  document.getElementById("message").textContent = "Bạn đã nhận lì xì. Mỗi người chỉ được chọn một lần!";
+}
+function openEnvelope(button,index){
+  if(played) return;
+  played = true;
+  localStorage.setItem("lixi-played", "1");
+  button.classList.add('opened');
+  button.innerHTML = `<span class="num">BẠN ĐÃ CHỌN</span><div style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(22px,5vw,34px);font-weight:900">120.000đ</div>`;
+  const others = [...document.querySelectorAll('.envelope')].filter((b,i)=>i!==index);
+  others.forEach((b,i)=>{
+    const value = OTHER_PRIZES[(index + i) % OTHER_PRIZES.length];
+    b.classList.add('opened');
+    b.innerHTML = `<span class="num">LÌ XÌ ĐÃ MỞ</span><div style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(19px,4.5vw,30px);font-weight:900">${value.toLocaleString('vi-VN')}đ</div>`;
+  });
+  document.querySelectorAll('.envelope').forEach(b=>b.disabled=true);
+  document.getElementById('amount').textContent = '120.000đ';
+  document.getElementById('message').textContent = 'Chúc mừng bạn! Chúc năm mới bình an, may mắn và tài lộc!';
+  document.getElementById('result').classList.add('show');
+}
+</script>
+</body>
+</html>
